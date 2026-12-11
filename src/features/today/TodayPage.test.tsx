@@ -13,8 +13,10 @@ import { TodayPage } from './TodayPage'
 
 /* jsdom has no layout or media queries; the page asks for both. */
 beforeAll(() => {
-  window.matchMedia = (query: string) =>
-    ({
+  window.matchMedia = (query: string) => {
+    // Keep a structurally checked DOM stub, including its required legacy API.
+    // Defining compatibility methods is not a call to the deprecated browser API.
+    const result = {
       matches: false,
       media: query,
       onchange: null,
@@ -23,7 +25,9 @@ beforeAll(() => {
       addListener: () => undefined,
       removeListener: () => undefined,
       dispatchEvent: () => false,
-    }) as MediaQueryList
+    }
+    return result
+  }
   globalThis.ResizeObserver = class {
     observe = (): undefined => undefined
     unobserve = (): undefined => undefined

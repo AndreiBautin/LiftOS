@@ -2,3 +2,13 @@
 # dependencies needs one; an unanswered entry fails `pnpm install`, which
 # no CI can resolve, so a new one gets a line here with a reason.
 allowBuilds: {}
+
+# Patched build-tool floors. Workbox 7 still requests glob 11 and the older
+# Rollup terser plugin requests serialize-javascript 6; both need a scoped
+# override until their upstream ranges include the security fixes.
+overrides:
+  'cross-spawn@>=7.0.0 <7.1.1': 7.1.1
+  'fast-uri@>=3.0.0 <3.1.9': 3.1.9
+  'terser@>=5.0.0 <5.51.3': 5.51.3
+  'workbox-build>glob': 14.0.6
+  '@rollup/plugin-terser>serialize-javascript': 7.1.3
